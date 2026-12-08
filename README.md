@@ -31,9 +31,11 @@ Descargá el instalador de tu sistema desde **[Releases](https://github.com/luca
 
 | Sistema | Archivo |
 | --- | --- |
-| Windows | `Croessant-x.y.z Setup.exe` |
-| macOS | `Croessant-darwin-*.zip` |
-| Linux | `.deb` (Debian, Ubuntu) o `.rpm` (Fedora, openSUSE) |
+| Windows | `Croessant-x.y.z.Setup.exe` (por ejemplo `Croessant-3.0.0.Setup.exe`) |
+| macOS (Apple Silicon) | `Croessant-darwin-arm64-x.y.z.zip`: descomprimilo y arrastrá la app a *Aplicaciones* |
+| Linux | `croessant_x.y.z_amd64.deb` (Debian, Ubuntu) o `croessant-x.y.z-1.x86_64.rpm` (Fedora, openSUSE) |
+
+En Windows el instalador no pide nada: instala la app y la abre. En macOS solo hay versión para Apple Silicon (arm64).
 
 > En Windows y macOS la app no está firmada, así que el sistema puede avisar que es de un "editor desconocido": *Más información → Ejecutar de todas formas* (Windows) o *clic derecho → Abrir* (macOS).
 
@@ -41,7 +43,7 @@ Descargá el instalador de tu sistema desde **[Releases](https://github.com/luca
 
 Necesitás tres cosas de ARCA (se hacen una sola vez):
 
-1. Un **certificado digital para web services** de producción, asociado al servicio **Facturación Electrónica (wsfe)**. Al generarlo obtenés un **certificado** (`.crt`) y una **clave privada** (`.key`). Guía oficial: [arca.gob.ar/ws/documentacion/certificados.asp](https://www.arca.gob.ar/ws/documentacion/certificados.asp).
+1. Un **certificado digital para web services** de producción, asociado al servicio **Facturación Electrónica (wsfe)**. Se crea en ARCA con la clave fiscal: en *Administración de Certificados Digitales* generás un pedido de certificado (CSR) y una **clave privada** (`.key`), subís el pedido y descargás el **certificado** (`.crt`); después, en *Administrador de Relaciones*, lo asociás al servicio *wsfe*. Guardá la clave privada: ARCA no la guarda. Guía oficial: [arca.gob.ar/ws/documentacion/certificados.asp](https://www.arca.gob.ar/ws/documentacion/certificados.asp).
 2. Un **punto de venta** habilitado para factura electrónica por **web services** (tipo "RECE para aplicativo y web services").
 3. Tu **CUIT/CUIL**.
 
@@ -101,10 +103,14 @@ npm run make           # instaladores en out/
 npm run screenshots    # regenera las capturas de docs/ (Edge, o BROWSER_CHANNEL=chrome)
 ```
 
-Para probar contra el ambiente de **homologación** de ARCA (con un certificado de homologación):
+Para probar contra el ambiente de **homologación** de ARCA (con un certificado de homologación) se usa la variable de entorno `CROESSANT_ENV=homologation` (por defecto se usa producción). Los tickets de acceso se guardan por ambiente, así que no se pisan.
 
 ```sh
-CROESSANT_ENV=homologation npm start
+CROESSANT_ENV=homologation npm start          # macOS / Linux / Git Bash
+```
+
+```powershell
+$env:CROESSANT_ENV = 'homologation'; npm start   # PowerShell
 ```
 
 Código:
